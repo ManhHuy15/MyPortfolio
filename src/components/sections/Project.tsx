@@ -6,6 +6,7 @@ import BusinessIcon from '@mui/icons-material/Business';
 import SchoolIcon from '@mui/icons-material/School';
 import DnsIcon from '@mui/icons-material/Dns';
 import DevicesIcon from '@mui/icons-material/Devices';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
 import '@/assets/styles/Project.scss';
 
 interface ProjectItem {
@@ -23,6 +24,19 @@ interface ProjectItem {
 }
 
 const projectsData: ProjectItem[] = [
+  {
+    id: "common-rag-service",
+    title: "Common RAG AI Service",
+    category: "AI & RAG",
+    role: "Personal Project",
+    period: "2026",
+    highlight: "RAG",
+    icon: <SmartToyIcon />,
+    description: "Reusable RAG microservice designed to be shared across multiple projects via environment configuration. Supports multi-format ingestion (Markdown, PDF via PyMuPDF4LLM, and images with Tesseract OCR fallback), 3-stage context-preserving chunking, query rewriting, hybrid context window (rolling summary + sliding window), SSE token streaming, and decoupled multi-provider LLM/Embedding support.",
+    link: "https://github.com/ManhHuy15/BasicRAG",
+    linkText: "View on GitHub",
+    tags: ["Python", "FastAPI", "LangChain", "PostgreSQL", "pgvector", "SSE Streaming", "PyMuPDF4LLM", "Tesseract OCR", "Docker"]
+  },
   {
     id: "coach-saas",
     title: "Long-Distance Coach Management SaaS",
@@ -97,7 +111,7 @@ const projectsData: ProjectItem[] = [
   }
 ];
 
-const categories = ["All", "SaaS & Cloud", "Enterprise", "Microservices & K8s", "Cross-Platform"];
+const categories = ["All", "AI & RAG", "SaaS & Cloud", "Enterprise", "Microservices & K8s", "Cross-Platform"];
 
 function Project() {
   const [activeFilter, setActiveFilter] = useState("All");

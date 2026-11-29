@@ -15,6 +15,7 @@ const labelsFirst = [
     "JavaScript",
     "Java",
     "Python",
+    "FastAPI",
     "EF Core",
     "Dapper",
     "Node.js",
@@ -49,11 +50,14 @@ const labelsThird = [
 const labelsFourth = [
     "RAG",
     "LLMs",
+    "LangChain",
+    "pgvector",
     "OpenAI / Gemini API",
     "Cloudflare Workers AI",
     "Vector Databases",
     "Semantic Search",
-    "Embeddings"
+    "Embeddings",
+    "Tesseract OCR"
 ];
 
 function Expertise() {
@@ -101,7 +105,7 @@ function Expertise() {
                 <div className="skill">
                     <FontAwesomeIcon icon={faRobot} size="3x"/>
                     <h3>AI Engineering & RAG</h3>
-                    <p>Building production-ready Retrieval-Augmented Generation (RAG) systems with semantic chunking, vector search, embeddings, and real-time SSE token streaming on edge infrastructure.</p>
+                    <p>Building production-ready Retrieval-Augmented Generation (RAG) microservices with multi-format document ingestion (PDF/OCR), context-preserving chunking, vector search, query rewriting, and real-time SSE token streaming.</p>
                     <div className="flex-chips">
                         <span className="chip-title">Tech stack:</span>
                         {labelsFourth.map((label, index) => (
