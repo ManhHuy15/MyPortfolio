@@ -22,12 +22,49 @@
     }
   }
 
+  /* Toolbar: Filter Tabs + Scroll Controls */
+  .projects-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+  }
+
+  .scroll-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    .scroll-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+        transform: translateY(-1px);
+      }
+    }
+  }
+
   /* Filter Tabs */
   .filter-tabs {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 35px;
 
     .filter-btn {
       padding: 8px 18px;
@@ -64,6 +101,47 @@
       grid-template-columns: 1fr;
       gap: 22px;
     }
+
+    &.is-horizontal {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 22px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 6px 2px 18px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+
+      &::-webkit-scrollbar {
+        height: 7px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 999px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.32);
+        border-radius: 999px;
+
+        &:hover {
+          background: rgba(59, 130, 246, 0.65);
+        }
+      }
+
+      .bento-card {
+        flex: 0 0 460px;
+        scroll-snap-align: start;
+
+        @media (max-width: 768px) {
+          flex: 0 0 86vw;
+        }
+      }
+    }
   }
 
   /* Bento Tech Card */
@@ -75,7 +153,9 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
     position: relative;
     overflow: hidden;
 
@@ -242,6 +322,34 @@
   .projects-section {
     .projects-header .projects-subtitle {
       color: #64748b;
+    }
+
+    .scroll-controls .scroll-btn {
+      background: rgba(0, 0, 0, 0.04);
+      border-color: rgba(0, 0, 0, 0.1);
+      color: #334155;
+
+      &:hover {
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+      }
+    }
+
+    .projects-grid.is-horizontal {
+      scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+
+      &::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.3);
+
+        &:hover {
+          background: rgba(37, 99, 235, 0.65);
+        }
+      }
     }
 
     .filter-tabs .filter-btn {

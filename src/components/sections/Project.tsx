@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import DirectionsBusIcon from '@mui/icons-material/DirectionsBus';
 import TerminalIcon from '@mui/icons-material/Terminal';
 import BusinessIcon from '@mui/icons-material/Business';
@@ -115,10 +117,23 @@ const categories = ["All", "AI & RAG", "SaaS & Cloud", "Enterprise", "Microservi
 
 function Project() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const filteredProjects = activeFilter === "All"
+  const isHorizontal = activeFilter === "All";
+
+  const filteredProjects = isHorizontal
     ? projectsData
     : projectsData.filter(p => p.category === activeFilter);
+
+  const handleScroll = (direction: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const distance = Math.max(el.clientWidth * 0.75, 360);
+    el.scrollBy({
+      left: direction === "left" ? -distance : distance,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="projects-section" id="projects">
@@ -131,20 +146,47 @@ function Project() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="filter-tabs">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`filter-btn ${activeFilter === cat ? "active" : ""}`}
-            onClick={() => setActiveFilter(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+      <div className="projects-toolbar">
+        <div className="filter-tabs">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={`filter-btn ${activeFilter === cat ? "active" : ""}`}
+              onClick={() => setActiveFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {isHorizontal && (
+          <div className="scroll-controls" aria-label="Scroll projects">
+            <button
+              type="button"
+              className="scroll-btn"
+              onClick={() => handleScroll("left")}
+              aria-label="Scroll left"
+            >
+              <ChevronLeftIcon fontSize="small" />
+            </button>
+            <button
+              type="button"
+              className="scroll-btn"
+              onClick={() => handleScroll("right")}
+              aria-label="Scroll right"
+            >
+              <ChevronRightIcon fontSize="small" />
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Bento Projects Grid */}
-      <div className="projects-grid">
+      {/* Bento Projects Grid / Horizontal Row for All */}
+      <div
+        key={activeFilter}
+        ref={scrollRef}
+        className={`projects-grid${isHorizontal ? " is-horizontal" : ""}`}
+      >
         {filteredProjects.map((project) => (
           <div className="bento-card" key={project.id}>
             <div className="card-top">
