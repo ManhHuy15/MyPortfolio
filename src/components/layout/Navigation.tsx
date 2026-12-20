@@ -18,7 +18,7 @@ import Toolbar from '@mui/material/Toolbar';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 
 const drawerWidth = 240;
-const navItems = [['Expertise', 'expertise'], ['History', 'history'], ['Projects', 'projects'], ['Contact', 'contact']];
+const navItems = [['About', 'about'], ['Expertise', 'expertise'], ['History', 'history'], ['Projects', 'projects'], ['Contact', 'contact']];
 
 function Navigation({parentToChild, modeChange}: any) {
 

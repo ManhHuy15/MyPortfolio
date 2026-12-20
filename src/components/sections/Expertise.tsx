@@ -15,6 +15,7 @@ const labelsFirst = [
     "JavaScript",
     "Java",
     "Python",
+    "Rust",
     "FastAPI",
     "EF Core",
     "Dapper",

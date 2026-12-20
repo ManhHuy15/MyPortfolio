@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
+  About,
   Contact,
   Expertise,
   FadeIn,
@@ -34,6 +35,7 @@ function App() {
       <Navigation parentToChild={{ mode }} modeChange={handleModeChange} />
       <FadeIn transitionDuration={700}>
         <Main />
+        <About />
         <Expertise />
         <Timeline />
         <Project />
