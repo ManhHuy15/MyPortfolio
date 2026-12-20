@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import '@/assets/styles/Contact.scss';
+import { env } from '@/config/env';
 import EmailIcon from '@mui/icons-material/Email';
 import PhoneIcon from '@mui/icons-material/Phone';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import SendIcon from '@mui/icons-material/Send';
+import Snackbar from '@mui/material/Snackbar';
+import Alert from '@mui/material/Alert';
 
 function Contact() {
   const [name, setName] = useState<string>('');
@@ -15,27 +18,100 @@ function Contact() {
   const [nameError, setNameError] = useState<boolean>(false);
   const [emailError, setEmailError] = useState<boolean>(false);
   const [messageError, setMessageError] = useState<boolean>(false);
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [botcheck, setBotcheck] = useState<boolean>(false);
+  const [toast, setToast] = useState<{
+    open: boolean;
+    severity: 'success' | 'error';
+    message: string;
+  }>({
+    open: false,
+    severity: 'success',
+    message: '',
+  });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const showToast = (severity: 'success' | 'error', message: string) => {
+    setToast({ open: true, severity, message });
+  };
+
+  const handleCloseToast = (
+    _event?: React.SyntheticEvent | Event,
+    reason?: string
+  ) => {
+    if (reason === 'clickaway') return;
+    setToast((prev) => ({ ...prev, open: false }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const isNameEmpty = name.trim() === '';
-    const isEmailEmpty = email.trim() === '';
-    const isMsgEmpty = message.trim() === '';
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    const isNameEmpty = trimmedName === '';
+    const isEmailEmpty = trimmedEmail === '';
+    const isMsgEmpty = trimmedMessage === '';
 
     setNameError(isNameEmpty);
     setEmailError(isEmailEmpty);
     setMessageError(isMsgEmpty);
 
-    if (!isNameEmpty && !isEmailEmpty && !isMsgEmpty) {
-      setSubmitted(true);
-      setTimeout(() => {
+    if (isNameEmpty || isEmailEmpty || isMsgEmpty) {
+      return;
+    }
+
+    if (!env.web3formsAccessKey) {
+      showToast(
+        'error',
+        'Contact form is not configured yet (missing VITE_WEB3FORMS_ACCESS_KEY). Please reach out via email directly.'
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: env.web3formsAccessKey,
+          subject: `[Portfolio] New message from ${trimmedName}`,
+          from_name: 'MyPortfolio Contact Form',
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          botcheck,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
         setName('');
         setEmail('');
         setMessage('');
-        setSubmitted(false);
-      }, 4000);
+        setBotcheck(false);
+        showToast(
+          'success',
+          `Thank you, ${trimmedName}! Your message has been sent. I will get back to you soon.`
+        );
+      } else {
+        showToast(
+          'error',
+          data.message || 'Failed to send message. Please try again later.'
+        );
+      }
+    } catch {
+      showToast(
+        'error',
+        'Network error. Please check your connection or email me directly.'
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -106,13 +182,18 @@ function Contact() {
           <div className="contact-form-panel">
             <h3 className="form-title">Send a Message</h3>
 
-            {submitted && (
-              <div className="success-banner">
-                Thank you, {name}! Your message has been received. I will get back to you soon.
-              </div>
-            )}
-
             <form onSubmit={handleSubmit} noValidate>
+              {/* Honeypot field for spam protection */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                checked={botcheck}
+                onChange={(e) => setBotcheck(e.target.checked)}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: 'none' }}
+                aria-hidden="true"
+              />
               <div className="form-group-row">
                 <div className="form-group">
                   <label htmlFor="name-input">Your Name *</label>
@@ -162,14 +243,35 @@ function Contact() {
                 {messageError && <span className="error-msg">Please enter your message</span>}
               </div>
 
-              <button type="submit" className="submit-btn">
-                <span>Send Message</span>
+              <button type="submit" className="submit-btn" disabled={isSubmitting}>
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                 <SendIcon fontSize="small" />
               </button>
             </form>
           </div>
         </div>
       </div>
+
+      <Snackbar
+        open={toast.open}
+        autoHideDuration={5000}
+        onClose={handleCloseToast}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert
+          onClose={handleCloseToast}
+          severity={toast.severity}
+          variant="filled"
+          elevation={6}
+          sx={{
+            width: '100%',
+            borderRadius: '10px',
+            fontWeight: 500,
+          }}
+        >
+          {toast.message}
+        </Alert>
+      </Snackbar>
     </div>
   );
 }

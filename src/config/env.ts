@@ -1,6 +1,7 @@
 export const env = {
   assistantApiUrl: import.meta.env.VITE_ASSISTANT_API_URL?.trim() || '',
   assistantApiKey: import.meta.env.VITE_ASSISTANT_API_KEY?.trim() || '',
+  web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || '',
   isDev: import.meta.env.DEV,
 } as const;
 
